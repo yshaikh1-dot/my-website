@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LabSPEC Pilot Production Facility — Semiconductor Fab Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case study: LabSPEC Pilot Production Facility — semiconductor fab concept, cleanroom stack, HVAC and high-density MEP infrastructure." />
+
+  <!-- Fonts + global styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Page-specific layout for LabSPEC case study -->
+  <style>
+    :root {
+      /* fallbacks in case they aren't in styles.css */
+      --rich-black: #0b0b0c;
+      --oxford-blue: #121214;
+      --yinmn-blue: #2a2a2e;
+      --platinum: #f2f2f4;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    body {
+      background:
+        radial-gradient(1000px 700px at 110% -10%, rgba(255,255,255,0.06), transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, rgba(255,255,255,0.04), transparent 55%),
+        #050506;
+      color: var(--platinum);
+    }
+
+    /* ---------- Back button (shared style B) ---------- */
+    .back-wrap {
+      margin: 1.6rem auto 0;
+      max-width: 1200px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      font-size: 0.9rem;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-btn.back-solid {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.65rem 1.45rem;
+      font-weight: 500;
+    }
+
+    .back-btn.back-solid:hover {
+      background: rgba(0,0,0,0.78);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Generic helpers ---------- */
+    .case-card {
+      background: linear-gradient(135deg, rgba(18,18,20,0.98), rgba(10,10,12,0.98));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem 2rem;
+    }
+
+    .case-kicker {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(242,242,244,0.7);
+    }
+
+    .case-section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 2.6vw, 2.6rem);
+      margin: 0 0 0.5rem;
+    }
+
+    .labspec-section {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .labspec-section + .labspec-section {
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .labspec-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .labspec-grid-2.tight {
+      gap: 2.25rem;
+    }
+
+    .labspec-image-card {
+      background: radial-gradient(circle at top, #2a2a2e, #151518);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0.9rem;
+    }
+
+    .labspec-image-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) * 0.9);
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: rgba(242,242,244,0.8);
+    }
+
+    /* ---------- Header & hero ---------- */
+    .case-hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .case-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://image2url.com/images/1764294968469-52e5a79c-2cb9-4f67-8be8-9e90f1686612.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.78;              /* brighter hero image */
+      filter: saturate(1.1);
+      pointer-events: none;
+    }
+
+    .case-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.75));
+      pointer-events: none;
+    }
+
+    .case-hero-inner {
+      position: relative;
+      padding: 6rem 0 5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+
+    /* pill-style central banner like Polacca */
+    .case-hero-panel {
+      background: rgba(0, 0, 0, 0.72);
+      border-radius: 999px;
+      border: 1px solid rgba(242,242,244,0.16);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.7);
+      padding: 1.4rem 3.2rem 1.7rem;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .case-hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 3.1vw, 3.2rem);
+      max-width: 46rem;
+      margin: 0;
+    }
+
+    .case-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.92rem;
+      color: rgba(242,242,244,0.78);
+    }
+
+    .case-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(242,242,244,0.16);
+      padding: 0.3rem 0.9rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Project overview ---------- */
+    .labspec-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr);
+      gap: 3.25rem;
+      align-items: flex-start;
+    }
+
+    .overview-chip {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: radial-gradient(circle at top, #272732, #101015);
+    }
+
+    .overview-chip img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0; /* image already inside rounded wrapper */
+    }
+
+    .siteplan-wrap {
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    .siteplan-inner {
+      display: inline-block;
+      max-width: 960px;
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: #1b1b1f;
+      padding: 0.75rem;
+    }
+
+    .siteplan-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) * 0.85);
+    }
+
+    /* ---------- Cleanroom stack ---------- */
+    .stack-plans {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stack-plan-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .stack-row {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .stack-row .case-card {
+      height: 100%;
+    }
+
+    /* ---------- HVAC ---------- */
+    .design-card {
+      background: #2a2a2e;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .design-card h3 {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 0.9rem;
+      color: rgba(242,242,244,0.86);
+    }
+
+    .design-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .design-card th,
+    .design-card td {
+      padding: 0.45rem 0.4rem;
+    }
+
+    .design-card th {
+      font-weight: 600;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .design-card td {
+      color: rgba(242,242,244,0.9);
+    }
+
+    .chilled-wrap {
+      margin-top: 2.7rem;
+    }
+
+    .chilled-card {
+      background: linear-gradient(135deg, #151519, #0b0b0d);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.25rem 1.4rem;
+    }
+
+    .chilled-card img {
+      border-radius: calc(var(--radius) * 0.9);
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    /* ---------- Utilities / systems ---------- */
+    .labspec-utilities-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    /* NEW: right-column stack for exhaust section images */
+    .exhaust-fig-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mini-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(242,242,244,0.65);
+      margin-bottom: 0.35rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill-row span {
+      border-radius: 999px;
+      border: 1px solid rgba(242,242,244,0.16);
+      padding: 0.28rem 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(242,242,244,0.8);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .labspec-grid-2,
+      .labspec-grid-2.tight,
+      .labspec-overview-grid,
+      .stack-row,
+      .labspec-utilities-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .case-hero-inner {
+        padding: 4.5rem 0 3.5rem;
+      }
+
+      .case-hero-panel {
+        border-radius: 32px;
+        padding: 1.2rem 1.8rem 1.5rem;
+      }
+
+      .overview-chip {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .siteplan-inner {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .case-card {
+        padding: 1.4rem 1.45rem;
+      }
+      .case-hero-inner {
+        padding: 4rem 0 3rem;
+      }
+      .case-hero-title {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a class="active" href="work.html">Work</a>
+        <a href="ai-construction.html">AI in construction</a>
+        <a class="btn btn-sm" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BACK TO WORK BUTTON -->
+  <div class="back-wrap">
+    <a href="work.html" class="back-btn back-solid">← Back to Work</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="case-hero">
+    <div class="case-hero-bg"></div>
+    <div class="case-hero-overlay"></div>
+
+    <div class="container case-hero-inner">
+      <div class="case-hero-panel">
+        <div class="case-kicker">CON 570 · Advanced Technology Facilities</div>
+        <h1 class="case-hero-title">
+          LabSPEC Pilot Production Facility — Semiconductor Fab Case Study
+        </h1>
+
+        <div class="case-hero-meta">
+          <span>Graduate studio project</span>
+          <span class="case-pill">Pilot production</span>
+          <span class="case-pill">ISO 3 / Class 1 Cleanroom</span>
+          <span class="case-pill">High-density MEP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="labspec-section">
+    <div class="container labspec-overview-grid">
+      <div>
+        <h2 class="case-section-title">Project Overview</h2>
+        <p class="section-kicker">Turning a graduate studio brief into a coordinated semiconductor fab concept.</p>
+
+        <p>
+          This case study is based on the <strong>LabSPEC Pilot Production Facility</strong> developed in
+          <strong>CON 570 — Introduction to Advanced Technology Facilities</strong> at Arizona State University.
+          The goal was to translate an academic program and slide deck into a buildable fab that can begin as a pilot
+          line and scale toward high-volume manufacturing.
+        </p>
+
+        <ul>
+          <li>Graduate estimating + advanced technology facilities studio.</li>
+          <li>Bay-and-chase cleanroom planning across fab, subfab and plenum.</li>
+          <li>Coordinated MEP logistics for CUB, bulk gas yard and expansion pads.</li>
+          <li>High-density MEP infrastructure sized for ISO 3/4 tools.</li>
+        </ul>
+
+        <h3 class="case-section-title" style="font-size:1.35rem;margin-top:2.2rem;">Project Role</h3>
+        <p>
+          <strong>Pre-construction &amp; planning.</strong>
+          I worked on tool layout, zoning of cleanroom vs. support areas, and high-level MEP strategies so the fab could
+          be priced, phased and ultimately built.
+        </p>
+      </div>
+
+      <!-- Chip image on the right -->
+      <aside class="overview-chip">
+        <img
+          src="https://png.pngtree.com/thumb_back/fw800/background/20240929/pngtree-a-high-tech-chip-with-glowing-circuits-line-around-it-futuristic-image_16271281.jpg"
+          alt="High-tech semiconductor chip with glowing circuits"
+        />
+      </aside>
+    </div>
+
+    <!-- Site plan just below overview + chip, with side margins -->
+    <div class="siteplan-wrap">
+      <div class="siteplan-inner">
+        <img
+          src="https://image2url.com/images/1764293051828-5848af46-c33b-4842-82e5-528efd4f1e9c.png"
+          alt="Site plan for LabSPEC fab, bulk gas yard, CUB and future expansion areas"
+        />
+      </div>
+      <p style="margin-top:0.8rem;font-size:0.9rem;color:rgba(242,242,244,0.8);">
+        Site layout with semiconductor fab, future expansion pad, CUB, electrical yard, bulk gas yard and solar-ready parking.
+      </p>
+    </div>
+  </section>
+
+  <!-- CLEANROOM STACK -->
+  <section class="labspec-section">
+    <div class="container labspec-grid-2">
+      <div>
+        <h2 class="case-section-title">Cleanroom Stack</h2>
+        <p class="section-kicker">Separate levels for people, tools and utilities.</p>
+
+        <p>
+          The fab is organized as a three-level stack — <strong>plenum, cleanroom and subfab</strong>.
+          Ultra-clean process environments are physically separated from heavy mechanical, electrical and chemical
+          infrastructure. This keeps vibration, noise and contamination away from sensitive ISO 3 / 4 process tools.
+        </p>
+
+        <div class="case-card" style="margin-top:1.75rem;">
+          <h3 style="margin-top:0;margin-bottom:0.75rem;font-size:1.1rem;">Bay &amp; Chase Strategy</h3>
+          <ul>
+            <li>ISO 3/4 process bays separated from maintenance chases.</li>
+            <li>Maintenance access from the “dirty” chase side only.</li>
+            <li>Tools sit on a stiffened structure to control vibration.</li>
+            <li>Long-span framing keeps columns out of critical bays.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAB + SUBFAB plans stacked on the right -->
+      <div class="stack-plans">
+        <figure class="labspec-image-card">
+          <p class="stack-plan-title">Fab Level — ISO 3/4 process bays &amp; gowning</p>
+          <img
+            src="https://image2url.com/images/1764293116410-6efd4a6c-a07d-48dd-99d2-2ee9e2964ead.png"
+            alt="Fab level cleanroom bay and chase layout"
+          />
+          <figcaption>
+            Bay-and-chase layout for ISO 3/4 process tools, parts cleaning and gowning / pre-gowning.
+          </figcaption>
+        </figure>
+
+        <figure class="labspec-image-card">
+          <p class="stack-plan-title">Subfab Level — Tool support &amp; chase corridors</p>
+          <img
+            src="https://image2url.com/images/1764293180016-32826bf7-9bc2-47ad-9229-56ba99ed382d.png"
+            alt="Subfab plan showing tool support zones and chemical distribution"
+          />
+          <figcaption>
+            Subfab houses tool support zones, gas cabinets, chemical distribution and maintenance corridors directly
+            under the bays above.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Plenum + 3D cutaway side-by-side -->
+    <div class="container stack-row">
+      <figure class="case-card">
+        <p class="stack-plan-title">Plenum Level — Supply air &amp; return paths</p>
+        <div class="labspec-image-card" style="margin-top:0.4rem;">
+          <img
+            src="https://image2url.com/images/1764293254386-262004d4-a956-4b39-b889-010e4e68ca7d.png"
+            alt="Plenum plan for LabSPEC cleanroom"
+          />
+        </div>
+        <figcaption>
+          Plenum level sized to support ISO 3/4 airflow requirements while keeping AHU, ductwork and filters clear of
+          cleanroom operations below.
+        </figcaption>
+      </figure>
+
+      <figure class="case-card">
+        <p class="stack-plan-title">3D Cutaway — Cleanroom, subfab &amp; plenum stack</p>
+        <div class="labspec-image-card" style="margin-top:0.4rem;">
+          <img
+            src="https://image2url.com/images/1764293394626-66803a3c-349f-4214-ba42-ca7ba06305ae.png"
+            alt="3D cutaway view of stacked plenum, cleanroom and subfab levels"
+          />
+        </div>
+        <figcaption>
+          3D cutaway of the stacked plenum, cleanroom and subfab structure showing tool support routing and vertical
+          risers between levels.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HVAC SYSTEMS -->
+  <section class="labspec-section">
+    <div class="container">
+      <h2 class="case-section-title">HVAC Systems</h2>
+      <p class="section-kicker">Supporting ISO&nbsp;3 / Class&nbsp;1 environments at the heart of the fab.</p>
+
+      <div class="labspec-grid-2 tight" style="margin-top:1.9rem;">
+        <!-- Objectives -->
+        <article class="case-card">
+          <h3 style="margin-top:0;margin-bottom:1rem;font-size:1.15rem;">Objectives</h3>
+          <ul>
+            <li>Supply airflow in sufficient volume and cleanliness to support the ISO Class 1 cleanroom.</li>
+            <li>Introduce air in a manner that prevents stagnant areas where particles could accumulate.</li>
+            <li>Condition air to maintain cleanroom temperature and humidity requirements.</li>
+            <li>Maintain positive pressure relative to less-clean adjacent areas to prevent particle infiltration.</li>
+          </ul>
+
+          <p style="margin-top:1.2rem;font-size:0.95rem;color:rgba(242,242,244,0.85);">
+            <strong>Cleanroom basis of design.</strong>
+            The main cleanroom area is approximately <strong>30,000 SF</strong> at ISO 3/4 (Class 1/10) with an
+            additional <strong>5,000 SF</strong> ISO 6 (Class 1000) maintenance and parts-cleaning area.
+          </p>
+        </article>
+
+        <!-- Design Parameters card with grey background -->
+        <aside class="design-card">
+          <h3>Design Parameters</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Value / Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chilled water supply temperature</td>
+                <td>7&nbsp;°C</td>
+              </tr>
+              <tr>
+                <td>Chilled water return temperature</td>
+                <td>12&nbsp;°C</td>
+              </tr>
+              <tr>
+                <td>Redundancy</td>
+                <td>N+1 chillers and pumps</td>
+              </tr>
+              <tr>
+                <td>Cleanroom temperature</td>
+                <td>21&nbsp;±&nbsp;1&nbsp;°C (typical)</td>
+              </tr>
+              <tr>
+                <td>Relative humidity</td>
+                <td>40–50&nbsp;% RH</td>
+              </tr>
+              <tr>
+                <td>Target ACH (ISO 3 zone)</td>
+                <td>Up to 600 air changes per hour</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+
+      <!-- Central chilled water plant, large and aligned below -->
+      <div class="chilled-wrap">
+        <figure class="chilled-card">
+          <img
+            src="https://image2url.com/images/1764293459620-d3248ea3-83bb-4574-8c71-6b4f4ed17abb.png"
+            alt="Central chilled water plant layout serving fab and support buildings"
+          />
+          <figcaption>
+            Central chilled water plant serving AHUs, process cooling and office loads with N+1 chillers and pumps.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXHAUST SYSTEMS -->
+  <section class="labspec-section">
+    <div class="container labspec-utilities-grid">
+      <div>
+        <h2 class="case-section-title">Exhaust Systems</h2>
+        <p class="section-kicker">Keeping operators safe while protecting ISO&nbsp;3 air quality.</p>
+
+        <div class="case-card" style="margin-top:1.5rem;">
+          <h3 style="margin-top:0;margin-bottom:0.75rem;font-size:1.05rem;">Key Objectives</h3>
+          <ul>
+            <li>Eliminate hazardous gases such as VOCs, NH<sub>3</sub>, Cl<sub>2</sub> and HF.</li>
+            <li>Maintain ISO Class 3 air cleanliness and positive pressure in the cleanroom.</li>
+            <li>Remove heat, fumes and flammable vapors (e.g., silane and hydrogen).</li>
+            <li>Prevent explosion and fire hazards in ducts and plenums.</li>
+          </ul>
+
+          <h3 style="margin-top:1.25rem;margin-bottom:0.5rem;font-size:1.05rem;">Airflow Design</h3>
+          <ul>
+            <li>Cleanroom area: <strong>30,000&nbsp;SF</strong>; target <strong>600&nbsp;ACH</strong>.</li>
+            <li>Total air volume: <strong>480,000&nbsp;ft³</strong>.</li>
+            <li>Exhaust volume: <strong>960,000&nbsp;CFM</strong> (~20% of supply) with make-up air for pressure control.</li>
+          </ul>
+
+          <h3 style="margin-top:1.25rem;margin-bottom:0.5rem;font-size:1.05rem;">Key Components</h3>
+          <ul>
+            <li><strong>Ducts:</strong> FRP, stainless steel and PVC as appropriate per NFPA&nbsp;318 and IMC.</li>
+            <li><strong>Fans:</strong> FRP centrifugal for acid/ammonia, explosion-proof for solvent exhaust with N+1 redundancy.</li>
+            <li><strong>Scrubbers:</strong> Wet scrubbers for acids &amp; ammonia; dry media for toxic gas &amp; solvents.</li>
+            <li><strong>Filtration:</strong> HEPA / ULPA stages on general exhaust as required.</li>
+            <li><strong>Oxidizers:</strong> Treat flammable vapors where needed.</li>
+            <li><strong>Sensors:</strong> Toxic gas and airflow monitoring integrated to the BMS.</li>
+          </ul>
+
+          <p style="margin-top:1rem;font-size:0.9rem;color:rgba(242,242,244,0.85);">
+            Design and safety criteria reference <strong>NFPA&nbsp;318 &amp; 45</strong>, <strong>IMC</strong>, <strong>SEMI</strong> and
+            <strong>ASHRAE cleanroom guidelines</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: two stacked figures -->
+      <div class="exhaust-fig-column">
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764293693322-bdc9499e-ece3-4d8f-8fc2-f7fdfaa5c504.png"
+            alt="Exhaust and process utility schematics for the LabSPEC fab"
+          />
+          <figcaption>
+            Exhaust and process schematics tying together fume hoods, process tools, scrubbers and stack locations.
+          </figcaption>
+        </figure>
+
+        <figure class="labspec-image-card">
+          <img
+            src="https://images-eureka.patsnap.com/patent_img/a95c0922-c4dd-43d2-9acc-65750eef9517/US20070189356A1-20070816-D00000.png"
+            alt="Vertical scrubber and exhaust stack concept section"
+          />
+          <figcaption>
+            Concept section showing a vertical scrubber and exhaust stack — source gases enter, are treated in the chamber,
+            and discharge through a controlled vent.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULTRA PURE WATER + WASTE -->
+  <section class="labspec-section">
+    <div class="container labspec-utilities-grid">
+      <div>
+        <h2 class="case-section-title">Ultra-Pure Water &amp; Waste Treatment</h2>
+        <p class="section-kicker">Closing the loop on high-purity process water and compliant discharge.</p>
+
+        <div class="case-card" style="margin-top:1.6rem;">
+          <h3 style="margin-top:0;margin-bottom:0.5rem;font-size:1.05rem;">Ultra-Pure Water (UPW) System</h3>
+          <p>
+            The UPW system uses <strong>UV oxidation, EDI, reverse osmosis, pre-treatment and ultrafiltration</strong> to
+            provide high-resistivity water &gt; <strong>18&nbsp;MΩ·cm</strong>. It maintains extremely low TOC and particle levels
+            for semiconductor fabrication.
+          </p>
+          <p>
+            Loop distribution, full automation and continuous monitoring ensure constant purity at all tool points across
+            the fab.
+          </p>
+
+          <h3 style="margin-top:1.25rem;margin-bottom:0.5rem;font-size:1.05rem;">Industrial Waste Neutralization</h3>
+          <p>
+            Wastewater streams from fab operations are collected and treated in an industrial neutralization system.
+            Acidic and alkaline flows are blended and actively controlled to maintain a discharge pH of
+            <strong>6.5–8.5</strong>.
+          </p>
+          <p>
+            Real-time pH sensors, a stirred reactor and PLC-controlled acid/base dosing support safe, automated operation.
+            Equalization and holding tanks, interlocks and alarms ensure compliant wastewater handling.
+          </p>
+        </div>
+      </div>
+
+      <div class="stack-plans">
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764293608904-53550fc3-3451-400d-aaab-6ce08a01cb81.png"
+            alt="Ultra-pure water system schematic"
+          />
+          <figcaption>
+            Ultra-pure water treatment train, from pre-treatment and RO through polishing and distribution loops.
+          </figcaption>
+        </figure>
+
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764293776169-79b18cb6-9c98-4f44-84b5-60b88cb8a42e.png"
+            alt="High-level wastewater and reclaim process flow diagram"
+          />
+          <figcaption>
+            High-level wastewater and reclaim process flow, tying neutralization, filtration and ZLD strategies together.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GASES & CHEMICALS -->
+  <section class="labspec-section">
+    <div class="container">
+      <h2 class="case-section-title">Bulk Gas, Specialty Gases &amp; Chemicals</h2>
+      <p class="section-kicker">Coordinating the yard, CUB and subfab to keep hazardous materials controlled.</p>
+
+      <div class="labspec-grid-2 tight" style="margin-top:1.9rem;">
+        <div class="case-card">
+          <h3 style="margin-top:0;margin-bottom:0.75rem;font-size:1.05rem;">Bulk Gas Yard &amp; CUB Interface</h3>
+          <p>
+            The <strong>Bulk Gas Yard</strong> is an enclosed, fenced area roughly 75&nbsp;feet from the main fab. It houses
+            large-volume gas storage feeding the <strong>Central Utility Building (CUB)</strong> and the subfab gas room.
+          </p>
+          <p>
+            The <strong>Bulk Chemical Dispensing System (BCDS)</strong> is located within the CUB adjacent to the fab. A
+            double-contained piping corridor runs approximately 40–50&nbsp;feet to reach the cleanroom subfab, protecting
+            operators and simplifying spill containment.
+          </p>
+
+          <div class="pill-row">
+            <span>Bulk gases</span>
+            <span>Specialty gases</span>
+            <span>BCDS</span>
+            <span>Double-contained piping</span>
+          </div>
+        </div>
+
+        <figure class="labspec-image-card">
+          <img
+            src="https://sergioespresso.com/images/compressed_2757_1.JPEG"
+            alt="High-tech cleanroom production line interior with tools and automation"
+          />
+          <figcaption>
+            Interior perspective of a high-density semiconductor production line, illustrating how tools and utilities
+            fill the cleanroom envelope.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="siteplan-wrap" style="margin-top:2.4rem;">
+        <div class="siteplan-inner">
+          <img
+            src="https://image2url.com/images/1764293910339-973eae7c-11fb-4c51-9ef7-99a6cca003fd.png"
+            alt="3D massing of bulk gas yard, CUB and subfab gas room"
+          />
+        </div>
+        <p style="margin-top:0.8rem;font-size:0.9rem;color:rgba(242,242,244,0.8);">
+          3D massing of the bulk gas yard, CUB and subfab gas room showing separation distances, access and routing of
+          hazardous materials.
+        </p>
+      </div>
+
+      <div class="stack-row" style="margin-top:2.4rem;">
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764294050970-fabd5962-a6e8-4adf-8a9f-357f4d765ef2.png"
+            alt="Utility gas supply schematic"
+          />
+          <figcaption>
+            Utility gas supply schematic showing primary headers and distribution to individual gas cabinets.
+          </figcaption>
+        </figure>
+
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764294136016-11a65339-80f9-486f-b49e-083f15bbc744.png"
+            alt="Specialty gas distribution to subfab gas room"
+          />
+          <figcaption>
+            Specialty gas distribution into the subfab gas room with cabinet exhaust, purge systems and monitoring.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stack-row" style="margin-top:2.2rem;">
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764294218752-217e06ed-738d-479f-86b5-b5c5cbfc8743.png"
+            alt="Bulk chemical dispensing system layout"
+          />
+          <figcaption>
+            Bulk Chemical Dispensing System (BCDS) layout in the CUB, feeding process tools via double-contained lines.
+          </figcaption>
+        </figure>
+
+        <figure class="labspec-image-card">
+          <img
+            src="https://image2url.com/images/1764293838311-20cf1a69-a1ee-4d09-9654-4f11c7a95017.png"
+            alt="Additional process flow and utility tie-ins"
+          />
+          <figcaption>
+            Additional process flow and utility tie-ins illustrating how gases, chemicals and UPW converge at the tool level.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — LabSPEC Pilot Production Facility Case Study.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

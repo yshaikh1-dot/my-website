@@ -1,0 +1,623 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home — Yasmeen Shaikh</title>
+  <meta name="description" content="Yasmeen Shaikh — Construction Management & Architecture portfolio." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Layout tweaks for mission + cert area -->
+  <style>
+    .mission-cert {
+      margin-top: 1.5rem;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .mission-grid {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .mission-grid .mission-block,
+    .mission-grid .ai-block {
+      height: 100%;
+    }
+
+    /* Contact section layout */
+    .contact-section {
+      padding-top: 4rem;
+    }
+    .contact-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+      align-items: flex-start;
+    }
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .contact-intro .contact-text {
+      margin-top: 0.75rem;
+      margin-bottom: 1.5rem;
+      max-width: 36rem;
+    }
+    .contact-info-card {
+      background: rgba(0,0,0,0.45);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 1.1rem;
+    }
+    .contact-name {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-heading, "Playfair Display", serif);
+      font-size: 1.15rem;
+    }
+    .contact-role {
+      margin: 0 0 0.9rem;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    .contact-details {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .contact-details li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    .contact-details li span {
+      width: 1.2rem;
+    }
+    .contact-cta {
+      margin-top: 0.5rem;
+    }
+    .contact-form {
+      background: rgba(0,0,0,0.45);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-form-title {
+      margin-top: 0;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-heading, "Playfair Display", serif);
+      font-size: 1.25rem;
+    }
+    .contact-form .field {
+      margin-bottom: 0.8rem;
+    }
+    .contact-form label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      opacity: 0.9;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+    }
+    .btn.btn-full {
+      width: 100%;
+      text-align: center;
+    }
+    .contact-footnote {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      opacity: 0.8;
+    }
+
+    /* AI in Construction hub preview grid */
+    .ai-streams {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+
+      <!-- About scrolls down to About section on HOME -->
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="work.html">Work</a>
+        <a href="#ai-hub">AI in construction</a>
+        <a class="btn btn-sm" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO with background image + overlay -->
+  <section class="hero hero-bg">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-layout">
+      <!-- LEFT -->
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Leading with Vision, <span class="accent">Constructing with Purpose</span>, Building a Legacy
+        </h1>
+
+        <p class="hero-sub">
+          Hi, I’m <strong>Yasmeen</strong>! — an architect turned construction management professional, passionate
+          about transforming ideas into built realities. My journey bridges design, technology, and leadership,
+          blending creativity with precision. I believe in creating spaces that don’t just perform — they inspire.
+          AI isn’t just a tool for me — it’s the foundation of how I design, build, and think. Each project I take
+          on is an opportunity to harmonize innovation, efficiency, and purpose.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn" href="work.html">See my work →</a>
+          <a class="btn" href="#contact">Let’s collaborate →</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: portrait card -->
+      <aside class="hero-photo">
+        <div class="hero-photo-inner">
+          <img src="https://image2url.com/images/1761374180214-805206cc-15b9-4ea2-a8f6-c35b9f654cc7.jpg" alt="https://image2url.com/images/1761374180214-805206cc-15b9-4ea2-a8f6-c35b9f654cc7.jpg" />
+          -->
+          <img src="images/my-formal-picture-1.jpg" alt="Yasmeen Shaikh Portrait" />
+        </div>
+        <div class="hero-photo-caption">
+          <div class="name">Yasmeen Shaikh</div>
+          <div class="title">M.S. Construction Management &amp; Technology</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ✅ FEATURED WORK FIRST (right after hero) -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Featured Work</h2>
+      <p class="section-kicker">A few highlights — the full grid lives on the Work page.</p>
+
+      <div class="grid projects">
+        <!-- Project 1 -->
+        <article class="card">
+          <a class="card-media" href="work.html">
+            <img src="https://dmt55mxnkgbz2.cloudfront.net/900x0_s3-54607-W-UTAH-TOOELE-HIGHWAY-1_jpeg.jpg" 
+                 alt="Polacca Project">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">Polacca Project, Road Widening (SR 264)</h3>
+            <p class="card-text">
+              Arizona Department of Transportation (ADOT). Widening SR 264 to provide EB/WB turn lanes,
+              CMPs, barbed wire fence and rail bank protection. Located on Hopi Indian Reservation.
+            </p>
+            <ul class="tags"><li>Highway</li><li>Infrastructure</li><li>ADOT</li></ul>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <a class="card-media" href="work.html">
+            <img src="https://www.achengineering.com/wp-content/uploads/2023/05/image-5-1024x576.png" 
+                 alt="LabSPEC Facility">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">LabSPEC Pilot Production Facility</h3>
+            <p class="card-text">
+              Concept proposal for semiconductor cleanroom + utility systems facility supporting
+              130 nm tech on 300 mm wafers, aligned with CHIPS Act priorities.
+            </p>
+            <ul class="tags"><li>Semiconductor</li><li>Cleanroom</li><li>MEP</li></ul>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <a class="card-media" href="work.html">
+            <img src="https://cdpcommercial.com/wp-content/uploads/2013/06/Desert_Meadows_School_02-1.jpg" 
+                 alt="Desert Meadow Preschool">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title">Desert Meadow Preschool</h3>
+            <p class="card-text">
+              Supported LEED v4.1 Schools certification through scorecard, credit summaries,
+              and submission documentation.
+            </p>
+            <ul class="tags"><li>LEED v4.1</li><li>Sustainability</li><li>Education</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="center mt-lg">
+        <a class="btn" href="work.html">See Portfolio →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ ABOUT SECTION AFTER FEATURED WORK -->
+  <section class="section section-alt" id="about">
+    <div class="container about-grid">
+
+      <!-- LEFT COLUMN — TIMELINE -->
+      <div class="about-left">
+        <h2 class="section-title">My Journey — Architecture to Construction Leadership</h2>
+        <p class="section-kicker">A timeline shaped by design, engineering, and field execution.</p>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🏛️</div>
+            <div class="timeline-content">
+              <div class="timeline-year">2018 – 2023</div>
+              <h3 class="timeline-title">Bachelor of Architecture — Sinhgad College of Architecture, Pune</h3>
+              <p class="timeline-brief">Ranked 4th, specialized in industrial design & technical execution.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>CGPA: 9.70 / 10.0</li>
+                  <li>Dean’s List Student (2023)</li>
+                  <li>Industrial & commercial architecture focus</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">📐</div>
+            <div class="timeline-content">
+              <div class="timeline-year">Jan 2021 – Jul 2022</div>
+              <h3 class="timeline-title">Intern Project Architect — PDP Pvt. Ltd., Pune</h3>
+              <p class="timeline-brief">Early exposure to real estate construction processes.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>10+ real estate projects supported</li>
+                  <li>3D visualization, detailing & QC inspections</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🏭</div>
+            <div class="timeline-content">
+              <div class="timeline-year">Jul 2022 – Jun 2023</div>
+              <h3 class="timeline-title">Senior Intern Architect — PDA, Pune</h3>
+              <p class="timeline-brief">Shift toward coordination-heavy industrial projects.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>Progress tracking + risk identification</li>
+                  <li>Scheduling + client presentations</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🚉</div>
+            <div class="timeline-content">
+              <div class="timeline-year">Jul 2023 – Aug 2024</div>
+              <h3 class="timeline-title">Project Coordinator — PDA, Pune</h3>
+              <p class="timeline-brief">Led major transit terminal & industrial projects.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>7-station Metro Terminal Upgrade ($105M)</li>
+                  <li>Miki Pulley (1M+ SF) & Glatt Facility</li>
+                  <li>RFIs, submittals, estimation, safety</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🎓</div>
+            <div class="timeline-content">
+              <div class="timeline-year">Aug 2024 – May 2026</div>
+              <h3 class="timeline-title">M.S. Construction Management & Technology — ASU</h3>
+              <p class="timeline-brief">Focused on digital delivery & emerging construction tech.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>GPA: 4.11 / 4.0</li>
+                  <li>Scheduling, estimating, BIM, MEP workflows</li>
+                  <li>IFMA + CMAA Professional Member</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🛠️</div>
+            <div class="timeline-content">
+              <div class="timeline-year">Apr 2025 – Aug 2025</div>
+              <h3 class="timeline-title">Project Engineer Intern — AVI MEP Consultants, NYC</h3>
+              <p class="timeline-brief">On-site commercial fit-out engineering & controls.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>RFI, submittals, shop drawings</li>
+                  <li>Schedule updates + cost tracking</li>
+                  <li>Improved workflow by 15%</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon">🤖</div>
+            <div class="timeline-content">
+              <div class="timeline-year">2025 – Present</div>
+              <h3 class="timeline-title">AI in Construction — Research & Tools</h3>
+              <p class="timeline-brief">Building AI-enabled systems for construction workflows.</p>
+              <div class="timeline-reveal">
+                <ul>
+                  <li>LLM evaluation & benchmarking</li>
+                  <li>Custom GPT creation</li>
+                  <li>AI dashboards & automation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN — SKILLS + SOFTWARE + MISSION/CERTS -->
+      <div class="about-right">
+
+        <h3 class="skills-header">Skills Matrix</h3>
+
+        <div class="skills-block">
+          <h4>Construction Skills</h4>
+          <ul>
+            <li>Estimating</li>
+            <li>Scheduling</li>
+            <li>Retrofit Planning</li>
+            <li>Phasing & Site Logistics</li>
+            <li>Permitting</li>
+            <li>Field Coordination</li>
+          </ul>
+        </div>
+
+        <div class="skills-block">
+          <h4>Soft Skills</h4>
+          <ul>
+            <li>Leadership</li>
+            <li>Problem Solving</li>
+            <li>Client Communication</li>
+            <li>Team Collaboration</li>
+            <li>Detail-Oriented</li>
+          </ul>
+        </div>
+
+        <!-- ✅ TWO COLUMNS: SOFTWARE LEFT, CERTS RIGHT -->
+        <section class="section" id="tools">
+          <div class="container">
+            <h2 class="section-title">Software & AI Toolbelt</h2>
+            <p class="section-kicker">Core construction, BIM and AI platforms I use every day.</p>
+
+            <div class="software-grid">
+              <!-- Column 1 -->
+              <div class="software-column">
+                <div class="software-item">
+                  <img src="https://www.seekpng.com/png/detail/335-3357118_challenge-systems-inc.png" alt="Revit logo">
+                  <span>Autodesk Revit</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://logodix.com/logo/635059.jpg" alt="AutoCAD logo">
+                  <span>AutoCAD</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://golf.com/wp-content/uploads/2024/09/procore-championship-new.jpg" alt="Procore logo">
+                  <span>Procore</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://cdn.imgbin.com/1/3/18/imgbin-logo-bluebeam-software-inc-organization-computer-software-product-improve-coordination-Z62xArsLBfQ4mvVpzM3avLvas.jpg" alt="Bluebeam Revu logo">
+                  <span>Bluebeam Revu</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://www.novade.net/wp-content/uploads/2021/05/Novade-Connect-Partner-Autodesk-BIM-360_500px.png" alt="BIM 360 logo">
+                  <span>Autodesk BIM 360</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://mrkeyshop.com/img/cms/microsoft-project.jpg" alt="Microsoft Project logo">
+                  <span>Microsoft Project</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://logo-marque.com/wp-content/uploads/2022/01/Power-BI-Embleme.jpg" alt="Power BI logo">
+                  <span>Power BI</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://www.insystechnologies.in/images/excel.png" alt="Excel logo">
+                  <span>Advanced Microsoft Excel</span>
+                </div>
+              </div>
+
+              <!-- Column 2 -->
+              <div class="software-column">
+                <div class="software-item">
+                  <img src="https://futureplace.tech/wp-content/uploads/InEight-logo-for-website.png" alt="InEight logo">
+                  <span>InEight</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://wallpapers.com/images/hd/chatgpt-wlkfqpafd2q44ep8.jpg" alt="ChatGPT logo">
+                  <span>ChatGPT</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://www.fahimai.com/wp-content/uploads/2024/06/Untitled-design-7.png" alt="Claude logo">
+                  <span>Claude</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://static1.makeuseofimages.com/wordpress/wp-content/uploads/2023/12/google-gemini-ai-logo-on-color-swirl-background.jpg" alt="Gemini logo">
+                  <span>Gemini</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://ik.imagekit.io/cldgilkvf/tr:ar-3-1.5,w-520/images/category_SHosvwxTq.jpg" alt="Perplexity logo">
+                  <span>Perplexity</span>
+                </div>
+
+                <div class="software-item">
+                  <img src="https://asset.kompas.com/crops/lFgJr6bjgPhh0Xs0dli1Z7ybLwg=/109x0:909x533/1200x800/data/photo/2024/07/25/66a1c8562d0ef.png" alt="Meta AI logo">
+                  <span>Meta AI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AI IN CONSTRUCTION HUB PREVIEW -->
+<section class="section" id="ai-hub">
+  <div class="container">
+    <h2 class="section-title">AI in Construction Hub</h2>
+    <p class="hero-sub">
+      This website covers my course <strong>AI in Construction</strong> hub with assignments
+      (LLM evaluations, GPT creation, AI tool lists, Building an AI dashboard, book review)
+      and weekly articles (Weeks 2–10), each with a presentation and an interactive component.
+    </p>
+
+    <div class="ai-streams">
+      
+      <!-- Projects card -->
+      <article class="card">
+        <div class="card-body">
+          <h3 class="card-title">Projects</h3>
+          <p class="card-text">
+            Explore all major coursework projects: Evaluating LLMs, custom GPT creation,
+            AI tools synthesis, AI dashboard, book review, and the final applied project.
+          </p>
+
+          <!-- THIS BUTTON GOES TO YOUR PROJECTS PAGE -->
+          <a class="btn" href="projects.html">
+            View AI Projects →
+          </a>
+        </div>
+      </article>
+
+      <!-- Weekly Articles card -->
+      <article class="card">
+        <div class="card-body">
+          <h3 class="card-title">Weekly Articles</h3>
+          <p class="card-text">
+            Browse weekly AI digests (Weeks 2–10), each with an article summary,
+            presentation slides, and an interactive element.
+          </p>
+
+          <!-- THIS BUTTON GOES TO YOUR WEEKLY ARTICLES PAGE -->
+          <a class="btn" href="weekly.html">
+            View Weekly Articles →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- CONTACT / LET'S COLLABORATE -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      
+      <!-- Left: intro + info -->
+      <div class="contact-intro">
+        <p class="section-kicker">Let’s collaborate</p>
+        <h2 class="section-title">Ready to build what’s next together?</h2>
+        <p class="contact-text">
+          Whether it’s a highway widening, a semiconductor fab, or an AI-enabled workflow,
+          I’d love to hear what you’re working on. Share a few details and I’ll get back to you shortly.
+        </p>
+
+        <div class="contact-info-card">
+          <h3 class="contact-name">Yasmeen Shaikh</h3>
+          <p class="contact-role">M.S. Construction Management &amp; Technology &middot; Arizona State University</p>
+          <ul class="contact-details">
+            <li><span>📧</span> <a href="mailto:yshaikh1@asu.edu">yshaikh1@asu.edu</a></li>
+            <li><span>📞</span> <a href="tel:+16027854496">+1 (602) 785-4496</a></li>
+            <li><span>🔗</span> <a href="https://www.linkedin.com/in/yasmeenshaikh" target="_blank" rel="noopener">LinkedIn &mdash; yasmeen shaikh</a></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-lg contact-cta" onclick="document.querySelector('#contact-form').scrollIntoView({behavior:'smooth'});">
+          Let’s collaborate →
+        </button>
+      </div>
+
+      <!-- Right: actual form -->
+      <form
+        id="contact-form"
+        class="contact-form"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+      >
+        <h3 class="contact-form-title">Send me a message</h3>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="subject">Project / subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Preconstruction support, retrofit planning, AI tools..." />
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Tell me about your project, timeline, or idea."></textarea>
+        </div>
+
+        <!-- Optional: hidden field so you know the form source -->
+        <input type="hidden" name="form-name" value="yasmeen-home-contact" />
+
+        <button class="btn btn-full" type="submit">Send message</button>
+
+        <p class="contact-footnote">
+          You’ll receive an automatic confirmation email after you hit send.
+        </p>
+      </form>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — Built with care.</p>
+      <form class="newsletter" onsubmit="return false;">
+        <input type="email" placeholder="Get monthly updates (soon)">
+        <button class="btn btn-sm" type="button">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

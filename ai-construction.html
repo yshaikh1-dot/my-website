@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI in Construction — Yasmeen Shaikh</title>
+  <meta name="description" content="AI in Construction course hub with projects and weekly articles by Yasmeen Shaikh." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .ai-intro { padding: 4rem 0 3rem; }
+    .ai-intro .hero-sub { max-width: 900px; }
+
+    .ai-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .ai-card {
+      grid-column: span 6;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .ai-card { grid-column: span 12; }
+    }
+
+    /* Darker see more link */
+    .see-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      margin-top: .9rem;
+      font-weight: 700;
+      color: var(--oxford-blue);
+      text-decoration: none;
+      border-bottom: 2px solid rgba(65,90,119,.35);
+      padding-bottom: .1rem;
+    }
+    .see-more-link:hover {
+      color: var(--yinmn-blue);
+      border-color: var(--yinmn-blue);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a class="active" href="ai-construction.html">AI in construction</a>
+        <a class="btn btn-sm" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page intro -->
+    <section class="hero ai-intro">
+      <div class="container">
+        <h1 class="hero-title">AI in Construction Hub</h1>
+        <p class="hero-sub">
+          This website covers my course <strong>AI in Construction</strong> hub with assignments
+          (LLM evaluations, GPT creation, AI tool lists, Building an AI dashboard, book review)
+          and weekly articles (Weeks 2–10) each with a presentation and an interactive component.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects + Weekly cards -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Course Streams</h2>
+        <p class="section-kicker">Navigate through projects and weekly articles.</p>
+
+        <div class="grid ai-grid">
+
+          <!-- Projects -->
+          <article class="block ai-card">
+            <h3>Projects</h3>
+            <p>
+              This includes all my projects done over coursework like
+              <strong>Evaluating LLM with construction scenario prompts</strong>,
+              <strong>Creation of GPT</strong>, <strong>AI-synthesized tools list</strong>,
+              <strong>Book review</strong>, <strong>Building an AI Dashboard</strong> and
+              the <strong>Final project</strong>.
+            </p>
+            <a class="see-more-link" href="projects.html">See more →</a>
+          </article>
+
+          <!-- Weekly -->
+          <article class="block ai-card">
+            <h3>Weekly Articles</h3>
+            <p>
+              This includes my weekly articles, which involve presentation and interactive components of
+              <strong>Key insights</strong>, <strong>Societal impact</strong>, and its impact or potential impact
+              on the construction industry.
+            </p>
+            <a class="see-more-link" href="weekly.html">See more →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — Built with care.</p>
+      <form class="newsletter" onsubmit="return false;">
+        <input type="email" placeholder="Get monthly updates (soon)">
+        <button class="btn btn-sm" type="button">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

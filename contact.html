@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Yasmeen Shaikh</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-owl">🦉</span>
+      <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="work.html">Work</a>
+      <a href="ai-construction.html">AI in construction</a>
+      <!-- Contact scrolls to the contact section on this page -->
+      <a class="btn btn-sm active" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Let’s talk</h1>
+      <p class="hero-sub">
+        Open to internships, PE/APM roles, and collaborations on retrofit, fit-out,
+        and AI-enabled construction workflows.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTACT SECTION -->
+  <section class="section section-alt" id="contact">
+    <div class="container split">
+      <!-- LEFT: details + context -->
+      <div>
+        <h2 class="section-title">Contact Details</h2>
+
+        <p><strong>Name:</strong> Yasmeen Shaikh</p>
+        <p><strong>Email:</strong> <a href="mailto:yshaikh1@asu.edu">yshaikh1@asu.edu</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+16027854496">+1 (602) 785-4496</a></p>
+        <p><strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/yasmeenshaikh" target="_blank" rel="noopener">
+            yasmeen shaikh
+          </a>
+        </p>
+
+        <div class="block">
+          <h3>Helpful context to include</h3>
+          <ul>
+            <li>Project type, size, and timeline</li>
+            <li>Constraints (permits, shutdowns, night work, phasing)</li>
+            <li>Preferred tools &amp; deliverables (Revit, Procore, AI tools, etc.)</li>
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          class="btn"
+          onclick="document.querySelector('#contact-form').scrollIntoView({behavior:'smooth'});"
+        >
+          Let’s collaborate →
+        </button>
+      </div>
+
+      <!-- RIGHT: form (Formspree) -->
+      <form
+        id="contact-form"
+        class="block"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+      >
+        <h3>Send me a message</h3>
+
+        <div class="field">
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <span>Phone (optional)</span>
+          <input type="tel" name="phone" placeholder="+1 (___) ___-____">
+        </div>
+
+        <div class="field">
+          <span>Subject</span>
+          <input type="text" name="subject" placeholder="Internship, project collaboration, retrofit help...">
+        </div>
+
+        <div class="field">
+          <span>Message</span>
+          <textarea name="message" rows="6" placeholder="Tell me about your project or opportunity"></textarea>
+        </div>
+
+        <!-- Helps you identify which form was used -->
+        <input type="hidden" name="form-name" value="yasmeen-contact-page">
+
+        <button class="btn" type="submit">Send message</button>
+        <p style="font-size:.8rem;margin-top:.4rem;opacity:.8;">
+          You’ll receive an automatic confirmation email once your message is sent.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Yasmeen Shaikh — Built with care.</p>
+    <form class="newsletter" onsubmit="return false;">
+      <input type="email" placeholder="Get monthly updates (soon)">
+      <button class="btn btn-sm" type="button">Subscribe</button>
+    </form>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

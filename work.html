@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work — Yasmeen Shaikh</title>
+  <meta name="description" content="Case studies and featured projects by Yasmeen Shaikh." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header (same as index) -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a class="active" href="work.html">Work</a>
+        <a href="ai-construction.html">AI in construction</a>
+        <a class="btn btn-sm" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO INTRO -->
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Case Studies</h1>
+      <p class="section-kicker">
+        A closer look at how I estimate, coordinate, and deliver projects – from highway work
+        in rural Arizona to cleanrooms and high-performance schools.
+      </p>
+
+      <div class="grid projects">
+        <!-- Polacca -->
+        <article class="card">
+          <a class="card-media" href="case-polacca.html">
+            <img src="https://dmt55mxnkgbz2.cloudfront.net/900x0_s3-54607-W-UTAH-TOOELE-HIGHWAY-1_jpeg.jpg"
+                 alt="Highway widening similar to Polacca project">
+          </a>
+          <div class="card-body">
+            <h2 class="card-title">Polacca SR-264 Roadway Widening – Full Bid & Estimate</h2>
+            <p class="card-text">
+              Highway widening on SR-264 near Polacca, AZ – complete quantity takeoff,
+              cost breakdown structure, contingencies, and bid proposal prepared as part
+              of CON 486. 
+            </p>
+            <ul class="tags">
+              <li>Highway</li>
+              <li>ADOT Format</li>
+              <li>Full Estimate</li>
+            </ul>
+            <p style="margin-top:.8rem;">
+              <a class="btn btn-sm" href="case-polacca.html">View case study →</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- LabSPEC card -->
+        <article class="card">
+          <div class="card-media">
+            <img
+              src="https://www.achengineering.com/wp-content/uploads/2023/05/image-5-1024x576.png"
+              alt="LabSPEC Pilot Production Facility cleanroom"
+            >
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">
+              LabSPEC Pilot Production Facility — Semiconductor Fab
+            </h3>
+
+            <p class="card-text">
+              Conceptual cleanroom + utility systems facility aligned with CHIPS Act
+              priorities, supporting 130 nm technology on 300 mm wafers and future
+              pilot production scaling.
+            </p>
+
+            <ul class="tags">
+              <li>Semiconductor</li>
+              <li>Cleanroom</li>
+              <li>Concept Design</li>
+            </ul>
+
+            <!-- 🔗 same style as Polacca, goes to labspec.html -->
+            <a class="btn btn-sm" href="labspec.html">View case study →</a>
+          </div>
+        </article>
+
+        <!-- Desert Meadow Preschool card (UPDATED) -->
+        <article class="card">
+          <a class="card-media" href="desert-meadow.html">
+            <img src="https://cdpcommercial.com/wp-content/uploads/2013/06/Desert_Meadows_School_02-1.jpg"
+                 alt="Desert Meadows School exterior">
+          </a>
+          <div class="card-body">
+            <h2 class="card-title">Desert Meadow Preschool – LEED v4.1</h2>
+            <p class="card-text">
+              LEED scorecard, credit documentation, and strategies for a healthy learning environment.
+            </p>
+            <ul class="tags">
+              <li>LEED v4.1</li>
+              <li>Sustainability</li>
+              <li>K-12</li>
+            </ul>
+            <p style="margin-top:.8rem;">
+              <a class="btn btn-sm" href="desert-meadow.html">View case study →</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — Built with care.</p>
+      <form class="newsletter" onsubmit="return false;">
+        <input type="email" placeholder="Get monthly updates (soon)">
+        <button class="btn btn-sm" type="button">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

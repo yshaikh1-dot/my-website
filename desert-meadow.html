@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Desert Meadow Preschool — Construction Waste & Material Reuse Case Study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case study: Desert Meadow Preschool retrofit — construction waste management, recyclable collection strategies, and building & material reuse options." />
+
+  <!-- Fonts + global styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Page-specific layout for Desert Meadow Preschool case study -->
+  <style>
+    :root {
+      /* fallbacks in case they aren't in styles.css */
+      --rich-black: #0b0b0c;
+      --oxford-blue: #121214;
+      --yinmn-blue: #2a2a2e;
+      --platinum: #f2f2f4;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    body {
+      margin: 0;
+      color: var(--platinum);
+      background:
+        radial-gradient(1000px 700px at 110% -10%, rgba(255,255,255,0.06), transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, rgba(255,255,255,0.04), transparent 55%),
+        #050506;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* ---------- Back button (shared style B) ---------- */
+    .back-wrap {
+      margin: 1.6rem auto 0;
+      max-width: 1200px;
+      padding: 0 1.5rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      font-size: 0.9rem;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .back-btn.back-solid {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.65rem 1.45rem;
+      font-weight: 500;
+    }
+
+    .back-btn.back-solid:hover {
+      background: rgba(0,0,0,0.78);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Shared case-study helpers (same feel as Polacca / LabSPEC) ---------- */
+
+    .case-card {
+      background: linear-gradient(135deg, rgba(18,18,20,0.98), rgba(10,10,12,0.98));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem 2rem;
+    }
+
+    .case-section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 2.6vw, 2.6rem);
+      margin: 0 0 0.5rem;
+    }
+
+    .dm-section {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .dm-section + .dm-section {
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .dm-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .dm-grid-2.tight {
+      gap: 2.25rem;
+    }
+
+    .dm-image-card {
+      background: radial-gradient(circle at top, #2a2a2e, #151518);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0.9rem;
+    }
+
+    .dm-image-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) * 0.9);
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: rgba(242,242,244,0.8);
+    }
+
+    .section-kicker {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(242,242,244,0.7);
+      margin-bottom: 0.6rem;
+    }
+
+    /* ---------- HERO ---------- */
+
+    .dm-hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .dm-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://image2url.com/images/1764381487600-46e1af6b-abde-454e-8db8-fd014471ee19.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.8;
+      filter: saturate(1.05);
+      pointer-events: none;
+    }
+
+    .dm-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.82));
+      pointer-events: none;
+    }
+
+    .dm-hero-inner {
+      position: relative;
+      padding: 6rem 0 5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+
+    .dm-hero-panel {
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 999px;
+      border: 1px solid rgba(242,242,244,0.16);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.7);
+      padding: 1.4rem 3.2rem 1.7rem;
+      max-width: 980px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .dm-hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.2rem, 3vw, 3rem);
+      max-width: 46rem;
+      margin: 0;
+    }
+
+    .dm-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.92rem;
+      color: rgba(242,242,244,0.78);
+    }
+
+    .dm-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(242,242,244,0.16);
+      padding: 0.3rem 0.9rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- FULL-WIDTH IMAGES WITH SIDE BLANK SPACE ---------- */
+
+    .dm-full-image-wrap {
+      margin-top: 2.8rem;
+      text-align: center;
+    }
+
+    .dm-full-image-inner {
+      display: inline-block;
+      max-width: 1040px;
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: #1b1b1f;
+      padding: 0.75rem;
+    }
+
+    .dm-full-image-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--radius) * 0.9);
+    }
+
+    /* ---------- WHITE INFO CARDS (for paths, goals, etc.) ---------- */
+
+    .dm-white-card {
+      background: #ffffff;
+      color: #111111;
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem 1.5rem;
+      box-shadow: 0 18px 32px rgba(0,0,0,0.18);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .dm-white-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+      color: #000;
+    }
+
+    .dm-white-card h4 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-family: "Playfair Display", serif;
+      font-size: 1rem;
+      color: #000;
+    }
+
+    .dm-white-card p,
+    .dm-white-card li {
+      font-size: 0.92rem;
+      color: #222;
+    }
+
+    .dm-white-card ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    /* ---------- OPTION 1 / OPTION 2 LAYOUTS ---------- */
+
+    .dm-option-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .dm-option-grid.stack-left {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+    }
+
+    .dm-image-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 1024px) {
+      .dm-grid-2,
+      .dm-option-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .dm-hero-inner {
+        padding: 4.8rem 0 4rem;
+      }
+
+      .dm-hero-panel {
+        border-radius: 32px;
+        padding: 1.2rem 1.9rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .case-card {
+        padding: 1.4rem 1.45rem;
+      }
+      .dm-hero-inner {
+        padding: 4.2rem 0 3.4rem;
+      }
+      .dm-hero-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a class="active" href="work.html">Work</a>
+        <a href="ai-construction.html">AI in construction</a>
+        <a class="btn btn-sm" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BACK TO WORK BUTTON -->
+  <div class="back-wrap">
+    <a href="work.html" class="back-btn back-solid">← Back to Work</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="dm-hero">
+    <div class="dm-hero-bg"></div>
+    <div class="dm-hero-overlay"></div>
+
+    <div class="container dm-hero-inner">
+      <div class="dm-hero-panel">
+        <div class="section-kicker">K–12 Retrofit · Waste Management & Reuse</div>
+        <h1 class="dm-hero-title">
+          Desert Meadow Preschool — Construction Waste &amp; Material Reuse Case Study
+        </h1>
+
+        <div class="dm-hero-meta">
+          <span>Graduate studio concept</span>
+          <span class="dm-pill">LEED v4.1</span>
+          <span class="dm-pill">Construction waste management</span>
+          <span class="dm-pill">Building &amp; material reuse</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT LOCATION -->
+  <section class="dm-section">
+    <div class="container dm-grid-2">
+      <div>
+        <h2 class="case-section-title">Project Location</h2>
+        <p class="section-kicker">Desert Meadow Preschool · Laveen Village, Arizona</p>
+
+        <figure class="dm-image-card">
+          <img
+            src="https://image2url.com/images/1764384355570-084fee05-10fc-4e3a-80ba-25399aa3a176.png"
+            alt="Aerial view of Desert Meadow Preschool site in Laveen Village, Arizona"
+          />
+        </figure>
+
+        <div style="margin-top:1.4rem;font-size:0.98rem;max-width:34rem;">
+          <p><strong>Address:</strong> 6855 W Meadows Loop E, Laveen Village, AZ 85339</p>
+          <p>
+            Desert Meadow Preschool sits within a fast-growing suburban neighborhood in Laveen Village. The retrofit
+            study focuses on aligning day-to-day operations and future upgrades with high-performance waste management,
+            material reuse and healthy indoor environmental quality for young learners.
+          </p>
+        </div>
+      </div>
+
+      <figure class="dm-image-card">
+        <img
+          src="https://image2url.com/images/1764384448161-c8cc00cf-c135-491e-8482-98b08da5c740.png"
+          alt="Street-side view of Desert Meadow Preschool with surrounding neighborhood context"
+        />
+        <figcaption>
+          Neighborhood context of the preschool campus and surrounding residential streets.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Wide context image -->
+    <div class="dm-full-image-wrap">
+      <div class="dm-full-image-inner">
+        <img
+          src="https://image2url.com/images/1764386790319-919f5394-a70b-4f9c-88fb-e9815155b131.png"
+          alt="Overall site map and circulation diagram for Desert Meadow Preschool"
+        />
+      </div>
+      <p style="margin-top:0.8rem;font-size:0.9rem;color:rgba(242,242,244,0.8);">
+        Overall site organization, highlighting drop-off loops, play yards and service access zones used for waste collection.
+      </p>
+    </div>
+  </section>
+
+  <!-- STRATEGIES FOR STORAGE & COLLECTION OF RECYCLABLES -->
+  <section class="dm-section">
+    <div class="container dm-grid-2">
+      <figure class="dm-image-card">
+        <img
+          src="https://image2url.com/images/1764386867688-748ff284-4155-4dc7-829c-67b420891ed0.png"
+          alt="Diagram showing outdoor recycling locations at Desert Meadow Preschool"
+        />
+        <figcaption>
+          Concept locations for outdoor recycling and waste stations integrated with student circulation.
+        </figcaption>
+      </figure>
+
+      <div class="case-card">
+        <h2 class="case-section-title" style="font-size:1.9rem;">Strategies for Storage &amp; Collection of Recyclables</h2>
+        <p class="section-kicker">Solar compactors &amp; high-visibility placement</p>
+
+        <p>
+          <strong>Install solar-powered compactors</strong> for outdoor recycling bins to minimize the frequency of waste
+          collection and reduce energy consumption associated with hauling and compacting.
+        </p>
+        <p>
+          Place these compactors in <strong>high-traffic outdoor areas</strong>, such as playgrounds and sports fields,
+          so that recycling is visible and convenient beyond the school building itself. Clear signage, color-coding and
+          age-appropriate graphics reinforce good recycling habits for preschool students, staff and families.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFE COLLECTION OF ELECTRONIC WASTE -->
+  <section class="dm-section">
+    <div class="container dm-grid-2">
+      <figure class="dm-image-card">
+        <img
+          src="https://image2url.com/images/1764387146455-c4c1968f-e66c-44d7-9083-882394cad0ab.png"
+          alt="Diagram showing safe e-waste collection points"
+        />
+        <figcaption>
+          Proposed locations for e-waste collection and back-of-house storage prior to off-site processing.
+        </figcaption>
+      </figure>
+
+      <div class="dm-white-card">
+        <h3>Safe Collection of Electronic Waste</h3>
+        <h4>Plan of Action</h4>
+        <ul>
+          <li>Use specialized containers or boxes for storing fluorescent and other mercury-containing lamps to prevent breakage.</li>
+          <li>Maintain a detailed log tracking the quantity and storage dates of all stored lamps.</li>
+          <li>Partner with certified hazardous waste handlers or recycling facilities equipped to manage mercury-containing waste safely.</li>
+          <li>Establish secure, easily accessible e-waste collection bins at designated locations on the campus.</li>
+          <li>Segregate various types of e-waste—such as batteries, circuit boards and screens—to streamline recycling and disposal.</li>
+          <li>Collaborate with certified e-waste recycling companies that comply with environmental regulations and data security standards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Full-width e-waste process image -->
+    <div class="dm-full-image-wrap">
+      <div class="dm-full-image-inner">
+        <img
+          src="https://image2url.com/images/1764387247204-c44e5a31-485c-4045-aa43-810a383e5572.png"
+          alt="Workflow diagram for safe collection and off-site processing of e-waste"
+        />
+      </div>
+      <p style="margin-top:0.8rem;font-size:0.9rem;color:rgba(242,242,244,0.8);">
+        High-level workflow mapping how electronic waste is collected, logged, stored and removed from the preschool campus.
+      </p>
+    </div>
+  </section>
+
+  <!-- OPTION 1: BUILDING & MATERIAL REUSE -->
+  <section class="dm-section">
+    <div class="container">
+      <h2 class="case-section-title">Option 1 · Building &amp; Material Reuse (up to 4 points)</h2>
+      <p class="section-kicker">Preserving existing fabric and reducing embodied carbon</p>
+
+      <div class="dm-option-grid">
+        <!-- Left: image + Path 3 card underneath -->
+        <div>
+          <figure class="dm-image-card">
+            <img
+              src="https://image2url.com/images/1764387469332-59b8cbd1-097c-4ab3-b6dc-1b11d1d6a925.png"
+              alt="Existing preschool building elements identified for reuse"
+            />
+            <figcaption>
+              Existing Desert Meadow Preschool components evaluated for structural and non-structural reuse.
+            </figcaption>
+          </figure>
+
+          <!-- Path 3 text under image on left -->
+          <div class="dm-white-card" style="margin-top:2rem;">
+            <h3>Path 3: Incorporation of Reclaimed Building Materials (1 Point)</h3>
+            <p>
+              Utilize previously used components such as structural beams, flooring or partitions within the school
+              facility. This approach requires early coordination and collaboration with vendors who specialize in
+              reclaimed construction materials.
+            </p>
+            <h4>Benefits</h4>
+            <ul>
+              <li><strong>Budget-friendly:</strong> Recovered materials can be more cost-effective than new products.</li>
+              <li><strong>Reduced embodied energy:</strong> Limits the energy required to manufacture brand-new materials.</li>
+            </ul>
+            <h4 style="margin-top:0.8rem;">Challenges</h4>
+            <ul>
+              <li><strong>Limited supply:</strong> Sourcing appropriate reclaimed materials can be difficult.</li>
+              <li><strong>Adaptation requirements:</strong> Older materials may need customization to fit new construction needs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Path 1 & Path 2 cards stacked + image -->
+        <div class="dm-image-stack">
+          <div class="dm-white-card">
+            <h3>Path 1: Repurposing Existing Structural Components (1–5 Points)</h3>
+            <p>
+              Preserve a minimum of 60% of the current building by performing an initial structural evaluation to
+              determine which components—such as beams, columns and slabs—can remain in place.
+            </p>
+            <h4>Benefits</h4>
+            <ul>
+              <li><strong>Resource efficiency:</strong> Reduces demand for newly manufactured structural materials.</li>
+              <li><strong>Heritage value:</strong> Maintains buildings with architectural, cultural or community significance.</li>
+            </ul>
+            <h4 style="margin-top:0.8rem;">Drawbacks</h4>
+            <ul>
+              <li><strong>Design constraints:</strong> Existing structure must be upgraded to meet current safety and performance standards.</li>
+            </ul>
+          </div>
+
+          <div class="dm-white-card">
+            <h3>Path 2: Repurposing Non-Structural Components (1–5 Points)</h3>
+            <p>
+              Reuse interior partitions, framing, doors and other non-load-bearing elements wherever feasible within the
+              preschool retrofit.
+            </p>
+            <h4>Benefits</h4>
+            <ul>
+              <li><strong>Minimized waste:</strong> Fewer demolition materials are sent to landfills.</li>
+              <li><strong>Lower environmental footprint:</strong> Reduces extraction, manufacturing and transportation impacts.</li>
+            </ul>
+            <h4 style="margin-top:0.8rem;">Drawbacks</h4>
+            <ul>
+              <li><strong>Design integration issues:</strong> Existing non-structural elements may not align with updated layouts or finishes.</li>
+            </ul>
+          </div>
+
+          <figure class="dm-image-card">
+            <img
+              src="https://image2url.com/images/1764387639906-7e48bdce-b49f-49e3-a9bd-fa54aa5941fe.png"
+              alt="Diagram highlighting new and reused components within the preschool retrofit"
+            />
+            <figcaption>
+              Overlay diagram showing where structural, non-structural and reclaimed elements are integrated into the retrofit.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTION 2: BUILDING & MATERIAL REUSE + LCA -->
+  <section class="dm-section">
+    <div class="container">
+      <h2 class="case-section-title">Option 2 · Building &amp; Material Reuse with Life-Cycle Assessment (up to 5 points)</h2>
+      <p class="section-kicker">Quantifying impact reductions using ISO-compliant tools</p>
+
+      <div class="dm-option-grid stack-left" style="margin-top:2rem;">
+        <!-- Left: two stacked images -->
+        <div class="dm-image-stack">
+          <figure class="dm-image-card">
+            <img
+              src="https://image2url.com/images/1764388592237-3d62477c-03b2-4051-b20f-3137bd8641e8.png"
+              alt="Diagram of baseline preschool building conditions"
+            />
+            <figcaption>
+              Baseline condition of the preschool building used as a reference in the LCA.
+            </figcaption>
+          </figure>
+
+          <figure class="dm-image-card">
+            <img
+              src="https://image2url.com/images/1764388638703-b98297a8-cf2a-4094-bcc6-7f87d14d14bb.png"
+              alt="Illustration of retrofitted building envelope and materials"
+            />
+            <figcaption>
+              Retrofitted envelope and material palette developed for the Desert Meadow Preschool concept.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right: image + goal card -->
+        <div>
+          <figure class="dm-image-card">
+            <img
+              src="https://image2url.com/images/1764388698384-d13fd502-96d3-415d-9515-25eeab4dc628.png"
+              alt="Comparison diagram of baseline vs. retrofitted preschool performance"
+            />
+            <figcaption>
+              Side-by-side comparison between baseline and retrofit scenarios to feed into the LCA model.
+            </figcaption>
+          </figure>
+
+          <div class="dm-white-card" style="margin-top:1.8rem;">
+            <h3>Goal of the Assessment</h3>
+            <p>
+              Evaluate and compare the <strong>environmental performance</strong> of the retrofitted preschool against a
+              conventional baseline using ISO-compliant LCA tools such as <em>OneClick LCA</em>, <em>Athena</em> or
+              <em>Tally</em>. Results guide material choices, reuse strategies and sequencing to achieve measurable
+              reductions in embodied carbon and other impact categories.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact reduction categories + impact diagram -->
+      <div class="dm-option-grid" style="margin-top:3rem;">
+        <div>
+          <div class="dm-white-card">
+            <h3>Impact Reduction &amp; Categories (1–4 Points)</h3>
+            <p>
+              The life-cycle assessment for Desert Meadow Preschool must address the following impact categories, measured
+              per square foot of building area:
+            </p>
+            <ul>
+              <li><strong>Global warming potential (GWP)</strong></li>
+              <li><strong>Stratospheric ozone layer depletion</strong></li>
+              <li><strong>Acidification</strong> of land and water</li>
+              <li><strong>Eutrophication</strong> impacts on water bodies</li>
+              <li><strong>Formation of tropospheric ozone</strong></li>
+              <li><strong>Depletion</strong> of non-renewable energy resources</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="dm-image-card">
+          <img
+            src="https://image2url.com/images/1764388868339-5f5c966f-4b01-4a7e-842c-c7c9a8bc2b55.png"
+            alt="Bar chart showing impact reductions across LCA categories"
+          />
+          <figcaption>
+            Conceptual representation of impact reductions for the retrofit across key LCA categories.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDITIONAL DESIGN IMAGERY -->
+  <section class="dm-section">
+    <div class="container dm-grid-2">
+      <figure class="dm-image-card">
+        <img
+          src="https://image2url.com/images/1764389136194-f5c71bef-6e7d-4a27-a8f8-c0c866be6261.png"
+          alt="Interior concept sketch for Desert Meadow Preschool classroom"
+        />
+        <figcaption>
+          Interior concept focusing on natural light, durable finishes and flexible learning zones for preschool students.
+        </figcaption>
+      </figure>
+
+      <figure class="dm-image-card">
+        <img
+          src="https://image2url.com/images/1764389081606-def21704-dfa1-48bb-8749-bfa7480f5363.png"
+          alt="Exterior rendering showing shaded outdoor learning and play areas"
+        />
+        <figcaption>
+          Exterior retrofit strategy including shaded outdoor learning areas, planting and improved thermal comfort.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Two large imagery bands -->
+    <div class="dm-full-image-wrap" style="margin-top:3rem;">
+      <div class="dm-full-image-inner">
+        <img
+          src="https://image2url.com/images/1764389318653-596fa90b-df92-48c4-bc6a-2dbc0f2bf2df.png"
+          alt="Axonometric diagram of Desert Meadow Preschool retrofit strategy"
+        />
+      </div>
+    </div>
+
+    <div class="dm-full-image-wrap" style="margin-top:2.4rem;">
+      <div class="dm-full-image-inner">
+        <img
+          src="https://image2url.com/images/1764389441880-87a49539-8c5c-4299-a5ca-5af49ce1d696.png"
+          alt="Overall summary board for Desert Meadow Preschool case study"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — Desert Meadow Preschool Case Study.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

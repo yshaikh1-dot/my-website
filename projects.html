@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI in Construction Projects — Yasmeen Shaikh</title>
+  <meta name="description" content="AI in Construction projects portfolio by Yasmeen Shaikh." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .proj-hero { padding: 4rem 0 2.5rem; }
+    .accordion { display: grid; gap: 1rem; }
+
+    details {
+      border-radius: 16px;
+      border: 1px solid rgba(119,141,169,0.4);
+      background: #f7f9fb;
+      padding: 0.9rem 1.1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-sub);
+      color: var(--oxford-blue);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: .6rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .summary-chevron { font-size: 1.1rem; color: var(--yinmn-blue); transition: transform .2s ease; }
+    details[open] .summary-chevron { transform: rotate(90deg); }
+
+    .proj-body { margin-top: .8rem; color: var(--rich-black); font-size: .98rem; }
+    .proj-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(119,141,169,0.35);
+      margin-bottom: .8rem;
+      background: #e4ebf5;
+    }
+
+    .link-list { margin: .6rem 0 0 1.2rem; }
+    .link-list li { margin: .25rem 0; }
+    .link-list a {
+      color: var(--oxford-blue);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(65,90,119,.5);
+    }
+    .link-list a:hover {
+      color: var(--yinmn-blue);
+      border-bottom-color: var(--yinmn-blue);
+    }
+
+    /* ---- Dashboard thumbnail grid ---- */
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .file-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 0.85rem 0.9rem 0.9rem;
+      border: 1px solid rgba(119,141,169,0.35);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      text-decoration: none;
+      color: var(--rich-black);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .file-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(65,90,119,0.7);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    .file-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: #e5ecf5;
+      margin-bottom: 0.65rem;
+    }
+
+    .file-title {
+      font-family: var(--font-sub);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--oxford-blue);
+    }
+
+    .file-meta {
+      margin-top: 0.15rem;
+      font-size: 0.8rem;
+      color: rgba(15,23,42,0.7);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-owl">🦉</span>
+        <span class="brand-text">yasmeen<span class="dot">.</span>works</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a class="active" href="ai-construction.html">AI in construction</a>
+        <a class="btn btn-sm" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero proj-hero">
+      <div class="container">
+        <h1 class="hero-title">AI in Construction — Projects</h1>
+        <p class="hero-sub">
+          This page includes all major coursework projects completed in AI in Construction:
+          Evaluating LLMs, creating a custom GPT, synthesizing AI tools, building an AI dashboard,
+          conducting a book review, and the final applied project.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Project Portfolio</h2>
+        <p class="section-kicker">Open each dropdown to view details and files.</p>
+
+        <div class="accordion">
+
+          <!-- Evaluating LLMs -->
+          <details open>
+            <summary>
+              <span>Evaluating LLM’s Using Construction Scenario Prompt</span>
+              <span class="summary-chevron">›</span>
+            </summary>
+            <div class="proj-body">
+              <img class="proj-img" src="https://aisera.com/wp-content/uploads/2023/12/LLM-Evaluation-1024x538.png" alt="LLM evaluation illustration">
+
+              <p><strong>Brief:</strong> This project explore how different prompt styles and levels of contextual
+                information affect the quality, relevance, and accuracy of AI-generated responses across various LLMs
+                ( GPT , Gemini, Grok , Claude). The focus is on prompt engineering and context design in construction-related
+                scenarios to improve communication and productivity and to check how different LLM;s respond to the same prompt.
+              </p>
+
+              <p><strong>Scenario:</strong> Draft a COR for relocating tray and 4 inch EMT at Area A-110.
+                The work is performed during night hours.
+              </p>
+
+              <ul class="link-list">
+                <li><a href="https://pdf.ac/Qpy6fpwB5" target="_blank" rel="noopener">Project PDF (official link)</a></li>
+                <li><a href="https://drive.google.com/file/d/1PS0g9ycGD8xrGru6HkKlgN6zN7mLqePg/view?usp=drive_link" target="_blank" rel="noopener">Supporting file 1</a></li>
+                <li><a href="https://drive.google.com/file/d/1HOSd3IeSa1zI-SoNh4JmmdFQKxOQ8kp_/view?usp=drive_link" target="_blank" rel="noopener">Supporting file 2</a></li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Creation of GPT -->
+          <details>
+            <summary>
+              <span>Creation of GPT</span>
+              <span class="summary-chevron">›</span>
+            </summary>
+            <div class="proj-body">
+              <img class="proj-img" src="https://cdn.analyticsvidhya.com/wp-content/uploads/2024/04/what_is_GPT-1536x863.png" alt="Creation of GPT image">
+
+              <p><strong>Description:</strong> This focuses on how generative AI can be used in the construction industry.
+                Students will find real-world problems in the field and create a custom GPT with ChatGPT to tackle or improve specific tasks.
+              </p>
+
+              <ul class="link-list">
+                <li><a href="https://drive.google.com/file/d/1sWH7tH579Jl-VKTFjYl3AyRDU78nYdce/view?usp=drive_link" target="_blank" rel="noopener">Project PDF / Submission</a></li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- AI Tools in Construction -->
+          <details>
+            <summary>
+              <span>AI Tools in Construction</span>
+              <span class="summary-chevron">›</span>
+            </summary>
+            <div class="proj-body">
+              <img class="proj-img" src="https://images.squarespace-cdn.com/content/v1/5c9d1be87a1fbd78094b9d9e/1722380725268-7NO75DWH64IPEWHRI0DK/AI-construction2.jpg" alt="AI tools in construction image">
+
+              <p><strong>Description:</strong> A curated and AI-synthesized tools list categorized by construction use case,
+                highlighting how tools integrate into design, preconstruction, field workflows, safety, and handover.
+              </p>
+
+              <ul class="link-list">
+                <li><a href="https://docs.google.com/spreadsheets/d/16LHc7MQyOeOD8wyh0Og7JjRNrPkOikg4/edit?usp=drive_link&ouid=101423024474697301973&rtpof=true&sd=true" target="_blank" rel="noopener">Tools spreadsheet (v1)</a></li>
+                <li><a href="https://docs.google.com/spreadsheets/d/1uoM_f7U6aH3WzPxT5vqaNjv_l1v72_xL/edit?usp=drive_link&ouid=101423024474697301973&rtpof=true&sd=true" target="_blank" rel="noopener">Tools spreadsheet (v2)</a></li>
+                <li><a href="https://docs.google.com/presentation/d/1yk2Up-YaNRCVMHY-6FcBmbLOw8DHHg2e/edit?usp=drive_link&ouid=101423024474697301973&rtpof=true&sd=true" target="_blank" rel="noopener">Presentation deck</a></li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Building a Dashboard -->
+          <details>
+            <summary>
+              <span>Building an AI Dashboard</span>
+              <span class="summary-chevron">›</span>
+            </summary>
+            <div class="proj-body">
+              <p><strong>Description:</strong> Designed and developed a consolidated AI-enabled dashboard to streamline
+                construction operations such as work orders, weather, per diem tracking, summaries, and automated insights.
+              </p>
+
+              <!-- Thumbnail grid for all dashboard files -->
+              <div class="file-grid">
+                <!-- 1. Work Order Dashboard Sheet -->
+                <a class="file-card" href="https://docs.google.com/spreadsheets/d/1DoG88l-8cybEkw954P5wUbYNG90GTO6HjG0YVEJlK5E/edit?gid=546444838#gid=546444838" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461054165-85665598-4d61-4240-b969-af9321c15d4d.png" alt="Work Order Dashboard Sheet preview">
+                  <div class="file-title">Work Order Dashboard Sheet</div>
+                  <div class="file-meta">Google Sheets · Live dashboard</div>
+                </a>
+
+                <!-- 2. Dashboard Report / Documentation -->
+                <a class="file-card" href="https://docs.google.com/document/d/1iyqDbIUDicAWErNqp3vqievfQ9KndKrk/edit?usp=drive_link&ouid=101423024474697301973&rtpof=true&sd=true" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461146661-f6e5e49c-998a-4668-ab92-780fc7b2b664.png" alt="Dashboard report preview">
+                  <div class="file-title">Dashboard Report / Documentation</div>
+                  <div class="file-meta">Google Docs · Methodology & usage</div>
+                </a>
+
+                <!-- 3. Supporting File 1 -->
+                <a class="file-card" href="https://drive.google.com/file/d/12Aoi441baGiE6GOx2XLPOwlPghdRNKVp/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461196358-bac9412b-920f-49d5-8347-5434d27853e8.png" alt="Supporting File 1 preview">
+                  <div class="file-title">Supporting File 1</div>
+                  <div class="file-meta">Inputs & raw data</div>
+                </a>
+
+                <!-- 4. Supporting File 2 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1zmjES4XKwFB2nQAKbchNTCb9KRNeyUHU/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461250203-63cc5698-ab99-4050-b16f-bfa7b1dc5d03.png" alt="Supporting File 2 preview">
+                  <div class="file-title">Supporting File 2</div>
+                  <div class="file-meta">Automation scripts</div>
+                </a>
+
+                <!-- 5. Supporting File 3 -->
+                <a class="file-card" href="https://drive.google.com/file/d/13teDjz9BJV663N-mET1CB6fKwrA_xyKS/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461306783-96972f1c-c3a8-40ce-bf88-38b317e9c2d4.png" alt="Supporting File 3 preview">
+                  <div class="file-title">Supporting File 3</div>
+                  <div class="file-meta">Scenario templates</div>
+                </a>
+
+                <!-- 6. Supporting File 4 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1Qh5y5IU1XcPAFNmTZAGyclVwf-jh82mU/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461376006-9ce92d94-94d9-427c-a6a5-35b213a5979d.png" alt="Supporting File 4 preview">
+                  <div class="file-title">Supporting File 4</div>
+                  <div class="file-meta">Weather & per diem logic</div>
+                </a>
+
+                <!-- 7. Supporting File 5 -->
+                <a class="file-card" href="https://drive.google.com/file/d/136it-H1TGsOKgTCFCzun_3R6NDNB6M4X/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461480841-59b93c86-e7d8-45df-bba6-2d144945f091.png" alt="Supporting File 5 preview">
+                  <div class="file-title">Supporting File 5</div>
+                  <div class="file-meta">Dashboard styling assets</div>
+                </a>
+
+                <!-- 8. Supporting File 6 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1gwAYmcog8M4Udu-MfOokflLE844mQWCd/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461623340-222562ca-a671-4bb0-b03f-f1290912a549.png" alt="Supporting File 6 preview">
+                  <div class="file-title">Supporting File 6</div>
+                  <div class="file-meta">Notification / email tests</div>
+                </a>
+
+                <!-- 9. Supporting File 7 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1JjaFHj0i5Yjx-DY0JNY9zIMs_RB8w42_/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764461670844-cc21b65d-57ac-4f72-ac88-212a0a3a87e1.png" alt="Supporting File 7 preview">
+                  <div class="file-title">Supporting File 7</div>
+                  <div class="file-meta">Sample work orders</div>
+                </a>
+
+                <!-- 10. Supporting File 8 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1wIKMAe-XnlEkj5PxhO7-fqVyTgWXBJ10/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764462949502-2af8d3d6-c60b-4ac6-8648-dfea90ad7bc6.png" alt="Supporting File 8 preview">
+                  <div class="file-title">Supporting File 8</div>
+                  <div class="file-meta">Archive & experiment logs</div>
+                </a>
+
+                <!-- 11. Supporting File 9 -->
+                <a class="file-card" href="https://drive.google.com/file/d/1-KYbg-sE--76ESeqCeyLwId_OdBMeoG6/view?usp=drive_link" target="_blank" rel="noopener">
+                  <img class="file-thumb" src="https://image2url.com/images/1764463036530-6826a3af-5736-4dbd-b125-a84b0577ef51.png" alt="Supporting File 9 preview">
+                  <div class="file-title">Supporting File 9</div>
+                  <div class="file-meta">Backups & reference</div>
+                </a>
+              </div>
+            </div>
+          </details>
+
+          <!-- Book Review -->
+         <!-- Book Review -->
+<details>
+  <summary>
+    <span>Book Review</span>
+    <span class="summary-chevron">›</span>
+  </summary>
+
+  <div class="proj-body">
+    <p>
+      Full book review, supporting document, and presentation prepared for the AI in Construction coursework.
+    </p>
+
+    <ul class="link-list">
+      <li>
+        <a href="https://drive.google.com/file/d/1A5IgNUaJxb8IBRR-JWEoTcL0c8hjt6pi/view?usp=drive_link"
+           target="_blank" rel="noopener">
+          📄 Book Review – Google Drive File
+        </a>
+      </li>
+
+      <li>
+        <a href="https://docs.google.com/document/d/1-9SWiclHd1mMJk6pOmw8M_ouyRT-3Eip/edit?usp=drive_link"
+           target="_blank" rel="noopener">
+          📝 Book Review – Google Docs Version
+        </a>
+      </li>
+
+      <li>
+        <a href="https://docs.google.com/presentation/d/1Wjxl0jMDVcYtwPYPgSyEShLqk0Sl_Ty_/edit?usp=drive_link"
+           target="_blank" rel="noopener">
+          📊 Book Review – Presentation Slides
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</details>
+
+
+          <!-- Final Project -->
+          <details>
+            <summary>
+              <span>Final Project</span>
+              <span class="summary-chevron">›</span>
+            </summary>
+            <div class="proj-body">
+              <p>
+                Add your final applied AI project summary and links here whenever you’re ready.
+              </p>
+              <ul class="link-list">
+                <li><a href="#" target="_blank" rel="noopener">Final Project files (add link)</a></li>
+              </ul>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Yasmeen Shaikh — Built with care.</p>
+      <form class="newsletter" onsubmit="return false;">
+        <input type="email" placeholder="Get monthly updates (soon)">
+        <button class="btn btn-sm" type="button">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
